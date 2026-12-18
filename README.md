@@ -26,6 +26,8 @@ DATABASE_URL=
 BLOB_READ_WRITE_TOKEN=
 RESEND_API_KEY=
 EMAIL_ADDRESS=
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
 ```
 
 Optional (contact mail behavior):
@@ -44,6 +46,8 @@ Notes:
 - `BETTER_AUTH_URL` must be the canonical production URL on Vercel (`https://www.bakerization.com`, not `http://localhost:3000`).
 - `DATABASE_URL` is required to persist blog posts. If unset, blog list/detail returns empty during runtime.
 - `BLOB_READ_WRITE_TOKEN` is required for blog image upload and `/api/blob/*` proxy reads.
+- `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` come from a Cloudflare Turnstile widget (Managed mode; hostnames `bakerization.com`, `www.bakerization.com`, plus any preview host). `/api/contact` verifies the token server-side and refuses every submission while the secret is missing. The site key is inlined at build time, so redeploy after setting it.
+- Contact spam guards: Turnstile, honeypot field, URLs rejected in the name field (`lib/contact-guard.ts`), and an auto-reply that never echoes the sender's name or message. `CONTACT_CONFIRM_TEXT` / `CONTACT_CONFIRM_HTML` are used verbatim, with no placeholders.
 
 ## ブログ・パンラボ記事アーカイブ
 
