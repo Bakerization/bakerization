@@ -19,6 +19,8 @@ const CDN_PLAIN = "public, s-maxage=300, stale-while-revalidate=60";
  * The CSP `sandbox` directive (no allow-same-origin) makes the document an
  * opaque origin even when opened directly, so its scripts can't read the
  * member's cookies or call same-origin APIs with credentials.
+ * `allow-popups-to-escape-sandbox` only frees the tabs its links open: without it
+ * a linked members-only artifact loads without the session cookie and 404s.
  *
  * Order matters for speed: the small metadata row is read first, the ETag is
  * answered before the (up to 2 MB) body is read, and Better Auth is only
@@ -50,7 +52,7 @@ export async function GET(request: Request, { params }: Params) {
   const headers: Record<string, string> = {
     "content-type": "text/html; charset=utf-8",
     "content-security-policy":
-      "sandbox allow-scripts allow-forms allow-popups allow-modals allow-downloads; frame-ancestors 'self'",
+      "sandbox allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads; frame-ancestors 'self'",
     "x-frame-options": "SAMEORIGIN",
     "cache-control": "private, no-cache",
     etag,
