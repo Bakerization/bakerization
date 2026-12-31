@@ -182,7 +182,7 @@ export default function ArtifactViewer({ artifact, project, canManage, anonymous
       <iframe
         src={frameSrc}
         title={title}
-        sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads"
+        sandbox="allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads"
         referrerPolicy="no-referrer"
         onLoad={() => setLoaded(true)}
         style={{ position: "relative", display: "block", width: "100%", height: "100%", border: 0, background: "#fff" }}
