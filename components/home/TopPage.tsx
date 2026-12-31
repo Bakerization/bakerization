@@ -37,7 +37,7 @@ type Props = {
 
 type ServiceItem = {
   num: string;
-  slug: string;
+  href: string;
   ja: string;
   en: string;
   bodyJa: string;
@@ -92,7 +92,7 @@ const COPY = {
     items: [
       {
         num: "01",
-        slug: "store-operations",
+        href: "/services/store-operations",
         ja: "店舗オペレーション支援",
         en: "Store Operations Support",
         bodyJa:
@@ -102,7 +102,7 @@ const COPY = {
       },
       {
         num: "02",
-        slug: "data-visibility",
+        href: "/services/data-visibility",
         ja: "データの可視化",
         en: "Data Visibility & Improvement",
         bodyJa:
@@ -114,13 +114,24 @@ const COPY = {
       },
       {
         num: "03",
-        slug: "future-of-bakery-culture",
+        href: "/services/future-of-bakery-culture",
         ja: "パン文化の未来づくり",
         en: "Future of Bakery Culture",
         bodyJa:
           "地域や職人の魅力を守りながら、次世代へつながるパン屋のあり方を企画・実装します。",
         bodyEn:
           "While protecting the appeal of local communities and artisans, we plan and implement the kind of bakery that connects to the next generation.",
+      },
+      {
+        num: "04",
+        // No detail page yet, so the card leads straight to the contact form.
+        href: "/contact",
+        ja: "製造業のAI化、自動化支援",
+        en: "AI & Automation for Manufacturing",
+        bodyJa:
+          "大学の知見を活かして、製造業の方に可能な限りの支援をします。",
+        bodyEn:
+          "Drawing on university expertise, we support manufacturers in every way we can.",
       },
     ] as ServiceItem[],
   },
@@ -497,18 +508,11 @@ function Services({ locale }: { locale: Locale }) {
           className="mob-pad-v-sm"
           style={{ paddingTop: 96, paddingBottom: 120 }}
         >
-          <div
-            className="mob-1col"
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(3, 1fr)",
-              gap: 48,
-            }}
-          >
+          <div className="service-grid">
             {c.items.map((it, i) => (
               <Link
                 key={it.num}
-                href={`/services/${it.slug}`}
+                href={it.href}
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -518,13 +522,16 @@ function Services({ locale }: { locale: Locale }) {
                   color: "inherit",
                 }}
               >
-                <NumberDot n={it.num} tone={i === 1 ? "green" : "yellow"} />
+                <NumberDot n={it.num} tone={i % 2 === 1 ? "green" : "yellow"} />
                 <div
                   style={{
                     marginTop: 28,
                     fontSize: 22,
                     fontWeight: 700,
                     lineHeight: 1.45,
+                    // Wrap Japanese titles at 、 instead of mid-word.
+                    wordBreak: "keep-all",
+                    overflowWrap: "anywhere",
                     color: C.ink,
                   }}
                 >
@@ -560,6 +567,7 @@ function Services({ locale }: { locale: Locale }) {
                     paddingTop: 28,
                     display: "flex",
                     justifyContent: "space-between",
+                    gap: 16,
                     color: C.ink,
                   }}
                 >

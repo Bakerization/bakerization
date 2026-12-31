@@ -352,6 +352,25 @@ html:lang(en) .rich-content blockquote {
   font-family: var(--font-hand-latin), var(--font-hand), var(--font-body), system-ui, sans-serif !important;
 }
 
+/* Home page service cards: four across, two on tablets, one on phones. */
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+}
+@media (max-width: 1100px) {
+  .service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+}
+@media (max-width: 880px) {
+  .service-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
 /* Site header: full link row on desktop, a MENU toggle on narrow screens. */
 .nav-toggle {
   display: none !important;
